@@ -257,17 +257,25 @@ img { display: block; max-width: 100%; }
   outline: 3px solid var(--sky-400); outline-offset: 3px;
 }
 
+/* ---------- Corner flowers (replacing the disco balls) ---------- */
+.corner { position: absolute; z-index: 1; pointer-events: none; transform: scaleX(-1); }
+.corner img { width: 100%; height: auto; filter: drop-shadow(0 12px 18px rgba(29,53,87,.14)); }
+.corner--tr { top: -14px; right: -16px; width: clamp(150px, 24vw, 380px); }
+.corner--tr img { transform-origin: 0 0; animation: bloom 1.4s var(--ease-spring) .5s both, swayTL 8s ease-in-out 2s infinite; }
+.corner--bl { bottom: -18px; left: -14px; width: clamp(100px, 15vw, 240px); }
+.corner--bl img { transform-origin: 100% 100%; animation: bloom 1.4s var(--ease-spring) .7s both, swayBR 9s ease-in-out 2.2s infinite; }
+
 /* ---------- Cap, stars, finale ---------- */
 .cap {
   position: absolute; z-index: 3;
-  top: clamp(16px, 4vh, 48px); right: clamp(14px, 7vw, 120px);
+  top: clamp(16px, 4vh, 48px); left: clamp(14px, 7vw, 120px);
   width: clamp(92px, 14vw, 180px);
   filter: drop-shadow(0 14px 14px rgba(20,38,63,.3));
   animation: capToss 1.4s var(--ease-spring) .8s both, capFloat 6s ease-in-out 2.4s infinite;
 }
 .cap__tassel { transform-origin: 110px 78px; animation: tassel 3.2s ease-in-out infinite; }
-@keyframes capToss { from { transform: translateY(-160px) rotate(40deg); opacity: 0; } to { transform: rotate(10deg); opacity: 1; } }
-@keyframes capFloat { 0%, 100% { transform: rotate(10deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-8px); } }
+@keyframes capToss { from { transform: translateY(-160px) rotate(-40deg); opacity: 0; } to { transform: rotate(-10deg); opacity: 1; } }
+@keyframes capFloat { 0%, 100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(-6deg) translateY(-8px); } }
 @keyframes tassel { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
 
 .star {
@@ -278,8 +286,8 @@ img { display: block; max-width: 100%; }
 }
 .star--a { --w: clamp(48px, 7vw, 90px); left: 6%;  top: 26%; --in: 1.3s; --r: -14deg; }
 .star--b { --w: clamp(30px, 4.5vw, 58px); right: 9%; top: 46%; --in: 1.5s; --bt: 6s; --r: 12deg; }
-.star--c { --w: clamp(36px, 5.5vw, 70px); left: 10%; bottom: 22%; --in: 1.7s; --bt: 4.5s; --r: -6deg; }
-.star--d { --w: clamp(24px, 3.5vw, 44px); left: 20%; top: 14%; --in: 1.9s; --bt: 5.5s; --r: 20deg; }
+.star--c { --w: clamp(36px, 5.5vw, 70px); left: 18%; bottom: 30%; --in: 1.7s; --bt: 4.5s; --r: -6deg; }
+.star--d { --w: clamp(24px, 3.5vw, 44px); right: 24%; top: 9%; --in: 1.9s; --bt: 5.5s; --r: 20deg; }
 @keyframes pop { from { transform: scale(0) rotate(-90deg); opacity: 0; } to { transform: scale(1) rotate(var(--r)); opacity: 1; } }
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-12px) rotate(calc(var(--r) + 10deg)); } }
 @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
@@ -472,8 +480,10 @@ input:focus, textarea:focus { outline: none; border-color: var(--sky-500); backg
   .degree__hons { margin: 6px 0 0; }
   .fact dd { font-size: 1.08rem; }
   .countdown div { min-width: 52px; }
-  .cap { top: 14px; right: 16px; width: 86px; }
-  .star--a { --w: 40px; top: 34px; left: 42%; }
+  .cap { top: 12px; left: 50%; margin-left: -40px; width: 80px; }
+  .corner--tr { width: 118px; top: -10px; right: -14px; }
+  .corner--bl { width: 78px; bottom: -14px; left: -10px; }
+  .star--a { --w: 36px; top: 22px; left: 16%; }
   .star--b { top: 54%; right: 1%; }
   .star--c { bottom: 3%; left: 10%; }
   .star--d { display: none; }
