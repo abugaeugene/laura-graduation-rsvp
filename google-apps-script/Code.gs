@@ -110,7 +110,7 @@ function ensureSummary_() {
     ["Attending (replies)", `=COUNTIF(${r}!C2:C,"Yes")`],
     ["Not attending", `=COUNTIF(${r}!C2:C,"No")`],
     ["Total guests expected", `=SUM(${r}!D2:D)`],
-    ["Last reply", `=IFERROR(TEXT(MAX(${r}!A2:A),"ddd d mmm, h:mm am/pm"),"—")`],
+    ["Last reply", `=IF(COUNT(${r}!A2:A)=0,"—",TEXT(MAX(${r}!A2:A),"ddd d mmm, h:mm am/pm"))`],
   ]);
   s.getRange("A3:A7").setFontColor("#4b6182");
   s.getRange("B3:B7").setFontWeight("bold").setHorizontalAlignment("right");
