@@ -5,7 +5,7 @@
 */
 window.INVITE_CONFIG = {
   // Paste your Google Apps Script "Web app" URL here (ends in /exec)
-  SCRIPT_URL: "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx9nYw_wOaCPHgMh7TTp4k6Vcc-h-r7_WJoW3g6GhWBj2drD46_0XlQT9AW7OA6o3ZAbA/exec",
 
   // Event date in YYYY-MM-DD format, e.g. "2026-12-19".
   // Leave as "" to show "To be announced".
