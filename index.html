@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Laura Moraa · Graduation Celebration · RSVP</title>
+  <meta name="description" content="Join us to celebrate Laura Moraa, Bachelor of Laws (LLB) Honours — Golden Tulip Westlands, 3:30 PM to 8:30 PM. RSVP here." />
+  <meta name="theme-color" content="#cfe6fb" />
+  <meta property="og:title" content="Laura Moraa's Graduation Celebration" />
+  <meta property="og:description" content="Bachelor of Laws (LLB) Honours · Golden Tulip Westlands · 3:30 – 8:30 PM. Kindly RSVP." />
+  <meta property="og:image" content="assets/og.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&family=Pinyon+Script&family=Fredoka:wght@700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/disco-top.webp" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- floating background layer: disco light specks + drifting stars -->
+  <div class="sky" aria-hidden="true">
+    <div class="specks"></div>
+    <div class="drift" id="drift"></div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="band band--top" aria-hidden="true">
+      <svg class="torn torn--down" viewBox="0 0 1200 120" preserveAspectRatio="none"><path /></svg>
+    </div>
+
+    <div class="disco disco--tr" aria-hidden="true">
+      <img src="assets/disco-top.webp" alt="" width="700" height="663" />
+      <span class="glint" style="--x:62%;--y:30%;--d:0s"></span>
+      <span class="glint" style="--x:30%;--y:18%;--d:1.2s"></span>
+      <span class="glint" style="--x:84%;--y:66%;--d:2.1s"></span>
+    </div>
+
+    <svg class="cap" viewBox="0 0 220 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3a5f95" /><stop offset=".55" stop-color="#1d3557" /><stop offset="1" stop-color="#14263f" />
+        </linearGradient>
+        <linearGradient id="capBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#22406a" /><stop offset="1" stop-color="#132238" />
+        </linearGradient>
+        <linearGradient id="tassel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" /><stop offset=".5" stop-color="#c9d6e6" /><stop offset="1" stop-color="#8fa6c2" />
+        </linearGradient>
+      </defs>
+      <path d="M62 92 L62 128 C62 146 158 146 158 128 L158 92 Z" fill="url(#capBody)" />
+      <path d="M110 40 L212 78 L110 116 L8 78 Z" fill="url(#capTop)" />
+      <path d="M110 40 L212 78 L110 116 L8 78 Z" fill="none" stroke="#5f86bd" stroke-width="1.5" opacity=".6" />
+      <path d="M40 66 L120 52" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".18" />
+      <g class="cap__tassel">
+        <circle cx="110" cy="78" r="5" fill="#dfe8f3" />
+        <path d="M110 78 Q150 84 176 98 L176 128" fill="none" stroke="#dfe8f3" stroke-width="2.4" />
+        <rect x="171" y="126" width="10" height="9" rx="2" fill="#eaf1f9" />
+        <path d="M170 134 L168 176 L184 176 L182 134 Z" fill="url(#tassel)" />
+        <path d="M172 140 L171 174 M176 140 L176 175 M180 140 L181 174" stroke="#7d93b0" stroke-width=".8" opacity=".6" />
+      </g>
+    </svg>
+
+    <div class="paper paper--hero">
+      <svg class="torn torn--edge torn--edge-top" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+      <div class="paper__inner">
+        <p class="eyebrow reveal" style="--i:1"><span class="eyebrow__star">✦</span> Class of 2026 <span class="eyebrow__star">✦</span></p>
+        <p class="smallcaps reveal" style="--i:2">Please join us for a</p>
+        <h1 class="script reveal" style="--i:3">Graduation Celebration</h1>
+        <p class="smallcaps reveal" style="--i:4">honouring</p>
+        <h2 class="name reveal" style="--i:5">Laura <span>Moraa</span></h2>
+        <p class="degree reveal" style="--i:6">Bachelor of Laws <span class="degree__dot">·</span> LLB <span class="degree__hons">Honours</span></p>
+
+        <div class="rule reveal" style="--i:7" aria-hidden="true"><span></span><img src="assets/star-baby.webp" alt="" width="28" height="28" /><span></span></div>
+
+        <dl class="facts reveal" style="--i:8">
+          <div class="fact">
+            <dt>Date</dt>
+            <dd id="factDate">To be announced</dd>
+          </div>
+          <div class="fact">
+            <dt>Time</dt>
+            <dd>3:30 PM – 8:30 PM</dd>
+          </div>
+          <div class="fact">
+            <dt>Venue</dt>
+            <dd>Golden Tulip Westlands</dd>
+          </div>
+        </dl>
+
+        <div class="cta reveal" style="--i:9">
+          <a class="btn btn--primary" href="#rsvp">RSVP now</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Golden+Tulip+Westlands+Nairobi" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <svg class="torn torn--edge torn--edge-bottom" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+    </div>
+
+    <img class="star star--a" src="assets/star-blue.webp" alt="" aria-hidden="true" width="120" height="120" />
+    <img class="star star--b" src="assets/star-silver.webp" alt="" aria-hidden="true" width="120" height="120" />
+    <img class="star star--c" src="assets/star-baby.webp" alt="" aria-hidden="true" width="120" height="120" />
+    <img class="star star--d" src="assets/star-silver.webp" alt="" aria-hidden="true" width="120" height="120" />
+
+    <div class="disco disco--bl" aria-hidden="true">
+      <img src="assets/disco-bottom.webp" alt="" width="612" height="900" />
+      <span class="glint" style="--x:40%;--y:62%;--d:.6s"></span>
+      <span class="glint" style="--x:22%;--y:34%;--d:1.8s"></span>
+    </div>
+
+    <div class="year" aria-hidden="true"><span>2</span><span>6</span></div>
+
+    <div class="band band--bottom" aria-hidden="true">
+      <svg class="torn torn--up" viewBox="0 0 1200 120" preserveAspectRatio="none"><path /></svg>
+    </div>
+
+    <a class="scroll-hint" href="#details" aria-label="Scroll to details"><span></span></a>
+  </header>
+
+  <main>
+    <section class="details" id="details">
+      <p class="section-kicker reveal">The details</p>
+      <h3 class="section-title reveal">An evening to celebrate <em>a new advocate</em></h3>
+
+      <div class="cards">
+        <article class="card reveal" style="--i:1">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+          </div>
+          <h4>When</h4>
+          <p id="cardDate">Date to be announced</p>
+          <p class="card__sub">3:30 PM – 8:30 PM</p>
+          <a class="card__link" id="calLink" href="#" hidden>Add to calendar →</a>
+        </article>
+
+        <article class="card card--tilt reveal" style="--i:2">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+          </div>
+          <h4>Where</h4>
+          <p>Golden Tulip Westlands</p>
+          <p class="card__sub">Westlands, Nairobi</p>
+          <a class="card__link" href="https://www.google.com/maps/search/?api=1&query=Golden+Tulip+Westlands+Nairobi" target="_blank" rel="noopener">Open in Maps →</a>
+        </article>
+
+        <article class="card reveal" style="--i:3">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5z" /><path d="M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" /><path d="M22 8v5" /></svg>
+          </div>
+          <h4>Celebrating</h4>
+          <p>Bachelor of Laws</p>
+          <p class="card__sub">LLB Honours · Class of 2026</p>
+        </article>
+      </div>
+
+      <div class="countdown reveal" id="countdown" hidden>
+        <div><b data-u="d">00</b><span>days</span></div>
+        <div><b data-u="h">00</b><span>hours</span></div>
+        <div><b data-u="m">00</b><span>mins</span></div>
+        <div><b data-u="s">00</b><span>secs</span></div>
+      </div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <img class="rsvp__disco" src="assets/disco-top.webp" alt="" aria-hidden="true" width="700" height="663" loading="lazy" />
+      <div class="paper paper--form reveal">
+        <svg class="torn torn--edge torn--edge-top" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+        <div class="paper__inner">
+          <p class="section-kicker">Kindly reply</p>
+          <h3 class="script script--sm">Will you celebrate with us?</h3>
+          <p class="rsvp__lede">Let us know you're coming so we can save you a seat at Laura's table.</p>
+
+          <form id="rsvpForm" novalidate>
+            <div class="field">
+              <label for="name">Your full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Wanjiru Kamau" required maxlength="80" />
+              <p class="field__error" data-for="name">Please tell us your name.</p>
+            </div>
+
+            <fieldset class="field">
+              <legend>Will you be attending?</legend>
+              <div class="choice">
+                <label class="pill">
+                  <input type="radio" name="attending" value="Yes" required />
+                  <span>✦ Joyfully accept</span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="attending" value="No" />
+                  <span>Regretfully decline</span>
+                </label>
+              </div>
+              <p class="field__error" data-for="attending">Please choose one.</p>
+            </fieldset>
+
+            <div class="row" id="guestRow">
+              <div class="field">
+                <label for="guests">Number of guests <small>(including you)</small></label>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+                  <input id="guests" name="guests" type="number" min="1" max="6" value="1" inputmode="numeric" />
+                  <button type="button" data-step="1" aria-label="More guests">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="phone">Phone <small>(optional)</small></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="20" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">A note for Laura <small>(optional)</small></label>
+              <textarea id="message" name="message" rows="3" maxlength="500" placeholder="Congratulations, Counsel!"></textarea>
+            </div>
+
+            <!-- spam trap: real people never see or fill this -->
+            <div class="hp" aria-hidden="true">
+              <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <button class="btn btn--primary btn--block" type="submit" id="submitBtn">
+              <span class="btn__label">Send my RSVP</span>
+              <span class="btn__spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="thanks" id="thanks" hidden>
+            <img src="assets/star-blue.webp" alt="" width="64" height="64" />
+            <h4 class="script script--sm" id="thanksTitle">Thank you!</h4>
+            <p id="thanksText">Your RSVP has been received.</p>
+            <button class="btn btn--ghost" type="button" id="again">Send another RSVP</button>
+          </div>
+        </div>
+        <svg class="torn torn--edge torn--edge-bottom" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="script script--xs">Laura Moraa</p>
+    <p>LLB (Hons) · Class of 2026 · Golden Tulip Westlands</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <div class="burst" id="burst" aria-hidden="true"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
