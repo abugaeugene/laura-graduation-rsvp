@@ -6,6 +6,9 @@
   <title>Laura Moraa · Graduation Celebration · RSVP</title>
   <meta name="description" content="Join us to celebrate Laura Moraa, Bachelor of Laws (LLB) Honours — Friday 11th December, 3:30 PM to 8:30 PM, Golden Tulip Westlands, Muthithi Road. RSVP here." />
   <meta name="theme-color" content="#93c6f1" />
+  <!-- always light: opt out of browser/OS forced dark modes (Android Chrome, Samsung Internet, iOS) -->
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
   <meta property="og:title" content="Laura Moraa's Graduation Celebration" />
   <meta property="og:description" content="Bachelor of Laws (LLB) Honours · Friday 11th December · 3:30 – 8:30 PM · Golden Tulip Westlands, Muthithi Road. Kindly RSVP." />
   <meta property="og:image" content="https://laura-moraa-graduation.netlify.app/assets/og.jpg" />
@@ -109,7 +112,16 @@
         </div>
 
         <div class="cta reveal" style="--i:10">
-          <button class="btn btn--primary" type="button" id="openRsvp" aria-haspopup="dialog">RSVP now</button>
+          <div class="tap-hint" aria-hidden="true">
+            <span class="tap-hint__text">tap here to RSVP</span>
+            <svg class="tap-hint__arrow" viewBox="0 0 70 60" fill="none">
+              <path class="tap-hint__line" d="M6 8 C 30 4, 52 14, 54 44" />
+              <path class="tap-hint__head" d="M44 36 L54 48 L62 35" />
+            </svg>
+          </div>
+          <button class="btn btn--primary" type="button" id="openRsvp" aria-haspopup="dialog">
+            <span class="tap-dot" aria-hidden="true"></span>RSVP now
+          </button>
         </div>
       </div>
     </article>
