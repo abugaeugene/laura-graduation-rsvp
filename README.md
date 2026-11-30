@@ -18,7 +18,7 @@ Plain HTML/CSS/JS — no build step. Hosted on Netlify.
 2. **Deploy → New deployment → Web app** · Execute as **Me** · Access **Anyone** → Deploy → authorize.
 3. Copy the `/exec` URL into `config.js` → `SCRIPT_URL`, commit & push. Netlify redeploys automatically.
 
-RSVPs land in a tab called **RSVPs** (Timestamp, Name, Attending, Guests, Phone, Message, Device).
+RSVPs land in a tab called **RSVPs** (Timestamp, Name, Attending, Guests, Message, Device).
 
 ## Local preview
 ```bash

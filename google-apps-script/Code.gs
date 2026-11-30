@@ -15,7 +15,7 @@
  */
 
 const SHEET_NAME = "RSVPs";
-const HEADERS = ["Timestamp", "Name", "Attending", "Guests", "Phone", "Message", "Device"];
+const HEADERS = ["Timestamp", "Name", "Attending", "Guests", "Message", "Device"];
 
 // Optional: put an email here to get notified of each RSVP, e.g. "you@gmail.com"
 const NOTIFY_EMAIL = "";
@@ -34,7 +34,6 @@ function doPost(e) {
       name,
       clean_(p.attending, 10) || "Yes",
       Number(p.guests) || 0,
-      clean_(p.phone, 20),
       clean_(p.message, 500),
       clean_(p.userAgent, 120),
     ];
@@ -44,7 +43,7 @@ function doPost(e) {
       MailApp.sendEmail(
         NOTIFY_EMAIL,
         `New RSVP: ${name} (${row[2]})`,
-        `${name} replied "${row[2]}" for ${row[3]} guest(s).\nPhone: ${row[4] || "-"}\nNote: ${row[5] || "-"}`
+        `${name} replied "${row[2]}" for ${row[3]} guest(s).\nNote: ${row[4] || "-"}`
       );
     }
     return json_({ ok: true });
@@ -73,7 +72,7 @@ function getSheet_() {
     sheet.setFrozenRows(1);
     sheet.setColumnWidth(1, 160);
     sheet.setColumnWidth(2, 200);
-    sheet.setColumnWidth(6, 320);
+    sheet.setColumnWidth(5, 320);
   }
   return sheet;
 }

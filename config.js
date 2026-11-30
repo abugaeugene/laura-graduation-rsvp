@@ -9,7 +9,7 @@ window.INVITE_CONFIG = {
 
   // Event date in YYYY-MM-DD format, e.g. "2026-12-19".
   // Leave as "" to show "To be announced".
-  EVENT_DATE: "",
+  EVENT_DATE: "2026-12-11",
 
   // Event times (24h, Nairobi time) — used for the countdown & calendar link
   START_TIME: "15:30",
