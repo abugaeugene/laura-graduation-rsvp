@@ -182,7 +182,6 @@
       attending,
       guests: attending === "Yes" ? String(Math.min(6, Math.max(1, parseInt(guests.value, 10) || 1))) : "0",
       message: form.elements.message.value.trim(),
-      userAgent: navigator.userAgent.slice(0, 120),
     });
 
     if (!cfg.SCRIPT_URL || cfg.SCRIPT_URL.startsWith("PASTE_")) {
