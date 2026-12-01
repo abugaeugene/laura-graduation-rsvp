@@ -56,6 +56,28 @@
     }
   }
 
+  /* ---------- Phones: fit the whole invitation on one screen ---------- */
+  const hero = document.querySelector(".hero");
+  const card = document.querySelector(".invite");
+  const finale = document.querySelector(".finale");
+  const phone = window.matchMedia("(max-width: 640px)");
+  function fitToScreen() {
+    [card, finale].forEach((el) => (el.style.zoom = ""));
+    hero.classList.remove("is-tight");
+    if (!phone.matches) return;
+    const cs = getComputedStyle(hero);
+    const avail = hero.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 20; // 20 = torn edges
+    const need = () => card.offsetHeight + finale.offsetHeight + parseFloat(getComputedStyle(finale).marginTop);
+    let z = avail / need();
+    if (z < 0.9) { hero.classList.add("is-tight"); z = avail / need(); }
+    z = Math.max(0.6, Math.min(1, z));
+    if (z < 1) [card, finale].forEach((el) => (el.style.zoom = z.toFixed(3)));
+  }
+  requestAnimationFrame(fitToScreen); // after the countdown has been shown
+  document.fonts && document.fonts.ready.then(fitToScreen);
+  let fitT;
+  window.addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fitToScreen, 120); });
+
   /* ---------- Entrance reveal ---------- */
   requestAnimationFrame(() => document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in")));
 

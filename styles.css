@@ -510,50 +510,61 @@ input:focus, textarea:focus { outline: none; border-color: var(--sky-500); backg
 
 /* ---------- Phones ---------- */
 @media (max-width: 640px) {
-  .hero { justify-content: flex-start; padding: 92px 16px 34px; }
-  .invite { width: 100%; }
-  .invite__inner { padding: 66px 22px 84px; }
-  .flora--tl { width: 38%; left: -3%; top: -6%; }
-  .flora--br { width: 28%; right: -3%; bottom: -5%; }
-  .flora--tr { width: 32%; }
-  .flora--bl { width: 50%; }
-  .smallcaps { font-size: .92rem; letter-spacing: .16em; }
-  .degree { font-size: .66rem; letter-spacing: .18em; }
-  .degree__hons { margin: 6px 0 0; }
-  .fact dd { font-size: 1.08rem; }
-  .countdown div { min-width: 52px; }
-  .tap-hint { margin-left: -84px; }
-  .tap-hint__text { font-size: 1.85rem; }
-  .tap-hint__arrow { width: 50px; height: 44px; }
-  .cap { top: 12px; left: 50%; margin-left: -40px; width: 80px; }
-  .corner--tr { width: 118px; top: -10px; right: -14px; }
-  .corner--bl { width: 78px; bottom: -14px; left: -10px; }
-  .star--a { --w: 36px; top: 22px; left: 16%; }
-  .star--b { top: 54%; right: 1%; }
-  .star--c { bottom: 3%; left: 10%; }
+  /* one screen, no scrolling: compact layout + JS fit (see script.js) */
+  .hero { height: 100svh; min-height: 0; justify-content: center; padding: 58px 14px 10px; }
+  .invite { width: 100%; flex: none; }
+  .invite__inner { padding: 40px 18px 54px; }
+  .torn--edge { height: 18px; }
+  .flora--tl { width: 34%; left: -3%; top: -5%; }
+  .flora--br { width: 24%; right: -3%; bottom: -4%; }
+  .flora--tr { width: 28%; }
+  .flora--bl { width: 44%; }
+  .eyebrow { margin-bottom: 8px; font-size: .6rem; }
+  .smallcaps { font-size: .86rem; letter-spacing: .14em; }
+  .smallcaps--sm { font-size: .8rem; }
+  .script { font-size: 2.15rem; margin: 0 0 2px; line-height: 1; }
+  .name { font-size: 2.55rem; margin: 4px 0 2px; }
+  .degree { margin-top: 6px; font-size: .62rem; letter-spacing: .16em; line-height: 1.5; }
+  .degree__hons { margin: 4px 0 0; padding: .2em .7em .16em; }
+  .rule { margin: 10px auto 8px; }
+  .rule img { width: 18px; height: 18px; }
+  .fact { padding: 7px 4px; }
+  .fact dt { margin-bottom: 4px; font-size: .56rem; }
+  .fact dd { font-size: 1rem; }
+  .fact dd small { font-size: .74rem; }
+  .countdown { margin-top: 10px; gap: 6px; }
+  .countdown div { min-width: 48px; padding: 6px 4px 5px; border-radius: 8px; }
+  .countdown b { font-size: 1.1rem; }
+  .countdown span { font-size: .5rem; }
+  .cta { margin-top: 6px; }
+  .tap-hint { margin: 0 0 -6px -78px; }
+  .tap-hint__text { font-size: 1.6rem; }
+  .tap-hint__arrow { width: 42px; height: 36px; }
+  .cta .btn { --h: 42px; }
+  .cap { top: 8px; left: 50%; margin-left: -32px; width: 64px; }
+  .corner--tr { width: 104px; top: -10px; right: -14px; }
+  .corner--bl { width: 64px; bottom: -14px; left: -10px; }
+  .star--a { --w: 30px; top: 14px; left: 18%; }
+  .star--b { --w: 26px; top: 50%; right: 1%; }
+  .star--c { --w: 30px; bottom: 2%; left: 8%; }
   .star--d { display: none; }
-  /* the 26 + arms sit below the card on phones */
-  .finale { position: relative; right: auto; bottom: auto; margin-top: 46px; }
-  .arms { width: 108px; }
-  .year { font-size: 5rem; }
-  .band--bottom { height: 150px; }
+  .band--top { height: 90px; }
+  .band--bottom { height: 90px; }
+  /* 26 + arms side by side, tucked under the card */
+  .finale { position: relative; right: auto; bottom: auto; flex: none; flex-direction: row; align-items: center; gap: 6px; margin-top: 22px; }
+  .arms { width: 54px; margin: 0; }
+  .year { font-size: 3rem; }
+  /* very short screens: drop the countdown first */
+  .hero.is-tight .countdown { display: none !important; }
   .rsvp { width: calc(100% - 24px); }
-  .rsvp__body { padding: 52px 20px 28px; max-height: calc(100svh - 36px); }
+  .rsvp__body { padding: 52px 20px 40px; max-height: calc(100svh - 36px); }
   .flora--sm.flora--tl { width: 34%; left: -3%; top: -3%; }
   .flora--sm.flora--br { width: 17%; right: -3%; bottom: -3%; }
-  .rsvp__body { padding-bottom: 40px; }
   textarea { min-height: 70px; }
   form { gap: 16px; }
 }
 @media (max-width: 400px) {
-  .fact dd { font-size: 1rem; }
   .invite { transform: rotate(-.5deg); }
-}
-@media (max-width: 360px) {
-  .name { font-size: 2.6rem; }
-  .script { font-size: 2.3rem; }
-  .countdown { gap: 6px; }
-  .countdown div { min-width: 46px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
